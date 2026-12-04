@@ -226,6 +226,64 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   background: var(--bg2); border: 1px solid var(--ember);
   padding: 12px 14px; border-radius: 12px; z-index: 20;
   max-width: 280px; font-size: 14px;
+  animation: rise .35s ease;
+}
+
+.flash {
+  position: fixed; left: 50%; top: 18%;
+  transform: translateX(-50%);
+  z-index: 30;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(20, 16, 12, .92);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  animation: flashpop .9s ease forwards;
+  pointer-events: none;
+}
+.flash[data-kind="ok"] { border-color: var(--ok); color: var(--ok); }
+.flash[data-kind="bad"] { border-color: var(--danger); color: #f0b0a4; }
+.flash[data-kind="info"] { border-color: var(--ember); color: var(--ink); }
+
+.modal-root {
+  position: fixed; inset: 0; z-index: 40;
+  background: rgba(8, 6, 5, .72);
+  display: grid; place-items: center;
+  padding: 18px;
+  animation: fade .2s ease;
+}
+.modal-card { width: min(520px, 100%); max-height: min(80vh, 640px); overflow: auto; }
+.howto { color: var(--muted); line-height: 1.55; padding-left: 18px; }
+.howto li { margin-bottom: 8px; }
+.howto strong { color: var(--ink); }
+.muted { color: var(--muted); }
+.locked-hint { color: var(--muted); font-family: var(--font-mono); font-size: 12px; margin: 8px 0 0; }
+.badge-boss { color: #1a100c; background: linear-gradient(180deg, var(--ember), var(--ember-deep)); border-color: transparent; }
+.link-btn {
+  padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line);
+  text-decoration: none; color: inherit; display: inline-flex; align-items: center;
+}
+.route-card, .choice, .card, button.primary {
+  transition: transform .15s ease, border-color .15s ease, background .15s ease;
+}
+.route-card:hover, .card:hover { transform: translateY(-2px); border-color: rgba(224,120,58,.55); }
+.hero-panel { animation: rise .45s ease; }
+.run-panel { animation: rise .25s ease; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes flashpop {
+  0% { opacity: 0; transform: translate(-50%, 6px); }
+  18% { opacity: 1; transform: translate(-50%, 0); }
+  75% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -6px); }
 }
 
 @media (max-width: 860px) {

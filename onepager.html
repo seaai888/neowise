@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,12 +8,13 @@
   <link rel="stylesheet" href="./styles.css" />
   <style>
     .doc { max-width: 820px; margin: 0 auto; }
-    .doc h1 { font-size: clamp(36px, 6vw, 56px); letter-spacing: -0.04em; margin: 0 0 8px; }
+    .doc h1 { font-size: clamp(34px, 5.5vw, 52px); letter-spacing: -0.04em; margin: 0 0 8px; line-height: 1.02; }
     .doc h2 { margin: 28px 0 8px; font-size: 22px; }
     .doc p, .doc li { color: var(--muted); line-height: 1.55; }
     .doc strong { color: var(--ink); }
     .kicker { font-family: var(--font-mono); font-size: 12px; color: var(--teal); letter-spacing: .08em; text-transform: uppercase; }
     .split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     @media (max-width: 720px) { .split { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -24,66 +25,74 @@
         <span class="brand-mark"></span>
         <div>
           <strong>Ash Haul</strong>
-          <p class="tag">Onepager · GamesUp42 RND trial</p>
+          <p class="tag">Onepager · GamesUp42 RND · AI Game Producer</p>
         </div>
       </div>
       <nav class="topnav">
-        <a href="./index.html">Play prototype</a>
-        <a href="./submission.html">Submission pack</a>
+        <a href="./index.html">Играть</a>
+        <a href="./submission.html">Пакет для анкеты</a>
       </nav>
     </header>
 
     <section class="panel">
-      <div class="kicker">What the game is</div>
-      <h1>A courier roguelite about delivering forbidden cargo across a burning belt.</h1>
-      <p><strong>Player fantasy:</strong> you are an independent haul pilot. Each run is one contract. You draft routes, survive events, manage Fuel / Hull / Heat / Reputation, and try to deliver before the belt eats your ship.</p>
-      <p><strong>Genre:</strong> Roguelite + route drafting + narrative encounters. Steam-adjacent midcore, not a hyper-casual clicker.</p>
+      <div class="kicker">О чём игра</div>
+      <h1>Roguelite про курьера, который возит запрещённый груз через горящий пояс.</h1>
+      <p><strong>Фэнтези игрока:</strong> независимый пилот-перевозчик. Одна катка — один контракт. Ты выбираешь маршруты, решаешь события, держишь Fuel / Hull / Heat / Reputation и пытаешься доставить посылку, пока пояс не съест корабль.</p>
+      <p><strong>Жанр:</strong> roguelite + route drafting + narrative encounters. Ориентир коммерции — Steam midcore, не гипер-казуальный кликер.</p>
+      <div class="pill-row">
+        <span class="badge">FTL × resource anxiety</span>
+        <span class="badge">Slay the Spire × readable choices</span>
+        <span class="badge">Courier fantasy</span>
+      </div>
     </section>
 
     <div class="split" style="margin-top:14px">
       <section class="panel">
-        <h2>Core loop</h2>
+        <h2>Что делает игрок</h2>
         <ol>
-          <li>Pick ship + contract in the hangar (meta unlocks).</li>
-          <li>Each sector: draft 3–4 routes with fuel/heat/risk tradeoffs.</li>
-          <li>Resolve a procedural event (15 templates, tagged pools).</li>
-          <li>Survive resources → next sector → deliver for payout.</li>
-          <li>Spend XP/credits progression across runs (ships, contracts, relics).</li>
+          <li>В ангаре выбирает корабль и контракт (мета-разблокировки).</li>
+          <li>Каждый сектор: драфт 3–4 маршрутов с tradeoff’ами.</li>
+          <li>Решает процедурное событие (25+ шаблонов + boss-секторы).</li>
+          <li>Выживает по ресурсам → следующий сектор → доставка и выплата.</li>
+          <li>Тратит прогресс между катками: корабли, контракты, реликвии.</li>
         </ol>
       </section>
       <section class="panel">
-        <h2>Why it’s interesting</h2>
+        <h2>Чем выделяется</h2>
         <ul>
-          <li><strong>Readable tension:</strong> four resources create constant tradeoffs without UI clutter.</li>
-          <li><strong>Agency:</strong> routes are choices, not RNG corridors.</li>
-          <li><strong>Character:</strong> Ash Belt tone (embers, docks, rival couriers) is sticky and brandable.</li>
-          <li><strong>Producer-friendly scope:</strong> systems first; art is intentional silhouette, not final polish.</li>
+          <li><strong>Читаемое напряжение:</strong> четыре ресурса — постоянные решения без каши в UI.</li>
+          <li><strong>Агентность:</strong> маршруты — выбор, не коридор RNG.</li>
+          <li><strong>Характер мира:</strong> пепел, доки, соперники-курьеры — легко брендировать.</li>
+          <li><strong>Скоуп продюсера:</strong> сначала системы; арт — силуэт, не финальный polish.</li>
         </ul>
       </section>
     </div>
 
     <section class="panel" style="margin-top:14px">
-      <h2>30+ minutes of content</h2>
-      <p>A single clear run is ~10–18 minutes depending on contract length (8–13 sectors). Meta progression unlocks ships, harder contracts, and relics so a review session naturally spans multiple runs without feeling like the same script. Content surface: 5 regions, 15 events, 5 route types, 8 relics, 5 contracts, 4 ships.</p>
+      <h2>≥30 минут контента — как доказываем</h2>
+      <p>Одна чистая катка ≈ 10–18 минут (8–13 секторов). Для ревьюера заложены <strong>Daily seed</strong> (общий сид дня) и <strong>Endless Haul</strong> (практика на глубину), плюс мета-прогрессия. Поверхность контента: 5 регионов, 25+ эвентов, 6 типов маршрутов, 10 реликвий, 7 контрактов, 5 кораблей, mid/final boss-секторы.</p>
     </section>
 
     <section class="panel" style="margin-top:14px">
-      <h2>Commercial angle (Steam-oriented)</h2>
-      <p>Positioning: “Slay the Spire drafting clarity × FTL resource anxiety × courier fantasy.” Wishlist hooks: daily seed races, seasonal contracts, cosmetic ship skins, co-op rival ghost runs. Monetization later via premium skins / battle pass for weekly contracts—not pay-to-win relics.</p>
-      <h2>6-month production plan (realistic)</h2>
+      <h2>Коммерческий угол (Steam)</h2>
+      <p><strong>Позиционирование:</strong> «ясность драфта Slay the Spire × тревога ресурсов FTL × fantasy курьера».</p>
+      <p><strong>Wishlist hooks:</strong> daily seed races, сезонные контракты, скины кораблей, ghost-забеги соперников.</p>
+      <p><strong>Монетизация позже:</strong> косметика / battle pass на недельные контракты — не pay-to-win реликвии.</p>
+      <h2>План на 6 месяцев (реалистично)</h2>
       <ul>
-        <li><strong>M1–M2:</strong> lock combat/encounter verbs, 40 events, controller UI, tutorial.</li>
-        <li><strong>M3–M4:</strong> art pass (ship, sectors), audio, 3 boss sectors, balance telemetry.</li>
-        <li><strong>M5:</strong> meta seasons, accessibility, localization RU/EN.</li>
-        <li><strong>M6:</strong> Steam page, playtests, soft launch content freeze.</li>
+        <li><strong>M1–M2:</strong> зафиксировать verbs энкаунтеров, 40+ эвентов, tutorial, контроллер/абуты.</li>
+        <li><strong>M3–M4:</strong> art pass (корабль, сектора), аудио, 3 boss-сектора, баланс по телеметрии.</li>
+        <li><strong>M5:</strong> сезоны меты, accessibility, локализация RU/EN.</li>
+        <li><strong>M6:</strong> Steam page, плейтесты, soft launch content freeze.</li>
       </ul>
-      <p>Team shape for full game: 1 producer/designer, 1 gameplay engineer, 1 tech artist, 0.5 audio, contractor narrative—fit for RND incubation.</p>
+      <p>Команда полной игры: 1 producer/designer, 1 gameplay engineer, 1 tech artist, 0.5 audio, contractor narrative — формат RND-инкубации.</p>
     </section>
 
     <section class="panel" style="margin-top:14px">
-      <h2>AI usage (honest)</h2>
-      <p>AI assisted implementation speed (code scaffolding, event copy variants, CSS layout). Human decisions: fantasy, resource model, economy of choices, commercial framing, scope cuts, and what “good” feels like for a producer trial. The prototype is intentionally systems-first to show production judgment, not asset spam.</p>
-      <p style="margin-bottom:0"><a href="./index.html">→ Play Ash Haul</a></p>
+      <h2>AI usage (честно)</h2>
+      <p><strong>AI ускорил:</strong> каркас кода, варианты копий эвентов, CSS/layout, итерации баланса чисел.</p>
+      <p><strong>Решения человека:</strong> fantasy, модель ресурсов, экономика выборов, коммерческая рамка, что вырезать, что считается «хорошим» для producer-trial.</p>
+      <p style="margin-bottom:0"><a href="./index.html">→ Играть в Ash Haul</a> · <a href="./submission.html">Пакет для анкеты</a></p>
     </section>
   </div>
 </body>

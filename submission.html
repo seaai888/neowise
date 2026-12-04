@@ -12,9 +12,11 @@
     .doc p, .doc li { color: var(--muted); line-height: 1.55; }
     .doc code { font-family: var(--font-mono); color: var(--ink); }
     textarea.copy {
-      width: 100%; min-height: 160px; border-radius: 14px; border: 1px solid var(--line);
+      width: 100%; min-height: 140px; border-radius: 14px; border: 1px solid var(--line);
       background: #120f0d; color: var(--ink); padding: 12px; font-family: var(--font-mono); font-size: 13px;
+      margin-bottom: 8px;
     }
+    .field-label { font-family: var(--font-mono); font-size: 12px; color: var(--teal); letter-spacing: .06em; text-transform: uppercase; margin: 0 0 6px; }
   </style>
 </head>
 <body>
@@ -24,7 +26,7 @@
         <span class="brand-mark"></span>
         <div>
           <strong>Submission pack</strong>
-          <p class="tag">Для анкеты GamesUp42</p>
+          <p class="tag">Готовые ответы под анкету GamesUp42</p>
         </div>
       </div>
       <nav class="topnav">
@@ -34,51 +36,84 @@
     </header>
 
     <section class="panel">
-      <h1>Что отправить в анкету</h1>
+      <h1>Что вставить в форму</h1>
       <ol>
-        <li><strong>Ссылка на игру:</strong> этот же хост, путь <code>/</code> (index.html) — без регистрации и скачивания.</li>
+        <li><strong>Ссылка на игру:</strong> публичный URL хоста + <code>/</code> (или <code>/play.html</code> — один файл).</li>
         <li><strong>Onepager:</strong> <code>/onepager.html</code></li>
-        <li><strong>Исходники:</strong> этот репозиторий / папка проекта (HTML/CSS/JS).</li>
-        <li><strong>Технология:</strong> HTML5 + vanilla JavaScript (браузерный клиент, без движка).</li>
-        <li><strong>AI-инструменты:</strong> Cursor / Composer — ускорение кода, копий эвентов, вёрстки; решения по дизайну и скоупу — кандидат.</li>
+        <li><strong>Исходники:</strong> этот репозиторий (HTML/CSS/JS).</li>
+        <li><strong>Технология:</strong> HTML5 + vanilla JavaScript (браузер, без движка).</li>
+        <li><strong>AI-инструменты:</strong> Cursor / Composer — ускорение реализации; дизайн-решения и скоуп — кандидат.</li>
       </ol>
+      <p id="live-links" style="margin-bottom:0"></p>
     </section>
 
     <section class="panel" style="margin-top:14px">
-      <h2>Текст описания проекта (можно вставить в форму)</h2>
-      <textarea class="copy" readonly id="desc">Ash Haul — браузерный roguelite про курьера в «поясе пепла». Игрок берёт контракт на доставку реликвии, каждый сектор выбирает маршрут (топливо / жара / риск) и решает событийную развилку. Ресурсы: Fuel, Hull, Heat, Reputation, Insight. Мета-прогрессия: корабли, контракты, реликвии, XP.
+      <p class="field-label">Описание проекта</p>
+      <textarea class="copy" readonly id="desc">Ash Haul — браузерный roguelite про курьера в «поясе пепла». Игрок берёт контракт на доставку реликвии, каждый сектор выбирает маршрут (топливо / жара / риск) и решает событийную развилку. Ресурсы: Fuel, Hull, Heat, Reputation, Insight. Режимы: обычные контракты, Daily seed, Endless Haul. Мета: корабли, контракты, реликвии, XP.
 
-Прототип заточен под роль AI Game Producer: читаемый цикл, коммерческий pitch (Steam midcore), реалистичный план на 6 месяцев, честное описание AI-помощи. Контент: 5 регионов, 15 шаблонов событий, 5 типов маршрутов, 8 реликвий, 5 контрактов, 4 корабля — одна катка 10–18 минут, сессия ревью 30+ минут за счёт меты.
+Прототип заточен под роль AI Game Producer: читаемый цикл, Steam-pitch, план на 6 месяцев, честное описание AI. Контент: 5 регионов, 25+ событий, 6 типов маршрутов, 10 реликвий, 7 контрактов, 5 кораблей, boss-секторы. Катка 10–18 мин; сессия ревью 30+ минут за счёт Daily/Endless/меты.
 
 Ссылки:
-- Игра: ./index.html
+- Игра: ./index.html (или ./play.html)
 - Onepager: ./onepager.html
-- Этот пакет: ./submission.html</textarea>
-      <div class="row" style="margin-top:10px">
-        <button class="primary" id="copy">Скопировать описание</button>
-        <a class="ghost" style="padding:10px 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:inherit" href="https://gamesup42.com/hr-game-prototype/#apply" target="_blank" rel="noopener">Открыть анкету GamesUp42</a>
+- Пакет: ./submission.html</textarea>
+      <div class="row">
+        <button class="primary" data-copy="desc">Скопировать описание</button>
       </div>
+    </section>
+
+    <section class="panel" style="margin-top:14px">
+      <p class="field-label">Технология</p>
+      <textarea class="copy" readonly id="tech" style="min-height:72px">HTML5 + CSS + vanilla JavaScript. Без движка, без регистрации, без скачивания. Meta-прогресс в localStorage. Публикация — статический хостинг / Cloudflare tunnel / GitHub Pages.</textarea>
+      <button class="primary" data-copy="tech">Скопировать</button>
+    </section>
+
+    <section class="panel" style="margin-top:14px">
+      <p class="field-label">AI-инструменты и разделение труда</p>
+      <textarea class="copy" readonly id="ai">AI (Cursor / Composer): каркас кода, варианты текстов событий, вёрстка, быстрые итерации чисел баланса, сборка standalone HTML.
+
+Человек (Светлана): fantasy и тон мира; модель из 4 ресурсов; экономика выборов; режимы Daily/Endless как доказательство 30+ минут; коммерческая рамка Steam; реалистичный план на 6 месяцев; что вырезано (нет realtime-боя, open world, co-op в прототипе) и почему.</textarea>
+      <button class="primary" data-copy="ai">Скопировать</button>
+    </section>
+
+    <section class="panel" style="margin-top:14px">
+      <p class="field-label">Короткое сопроводительное HR (Серафима / Мария)</p>
+      <textarea class="copy" readonly id="hr" style="min-height:100px">Здравствуйте! Отправляю прототип Ash Haul для отбора AI Game Producer / RND.
+
+Игра открывается в браузере без регистрации. Есть onepager и описание AI-процесса. Цикл: контракт → выбор маршрута → событие → доставка; для глубины — Daily seed и Endless.
+
+Буду рада фидбеку и следующему шагу.</textarea>
+      <button class="primary" data-copy="hr">Скопировать</button>
+      <a class="ghost link-btn" style="margin-left:8px" href="https://gamesup42.com/hr-game-prototype/#apply" target="_blank" rel="noopener">Открыть анкету</a>
       <p id="copied" style="display:none;color:var(--ok)">Скопировано.</p>
     </section>
 
     <section class="panel" style="margin-top:14px">
-      <h2>Чеклист требований</h2>
+      <h2>Чеклист 7 критериев</h2>
       <ul>
-        <li>✓ Создано самостоятельно с AI</li>
-        <li>✓ Понятный игровой цикл</li>
-        <li>✓ ≥30 минут доступного контента (мета + несколько каток)</li>
-        <li>✓ Запуск в браузере по прямой ссылке</li>
-        <li>✓ Onepager</li>
-        <li>✓ Потенциал коммерческого развития + план ≤6 месяцев</li>
+        <li>✓ Implementation — играбельный продукт, tutorial, без внешних зависимостей</li>
+        <li>✓ Gameplay — tradeoff’ы, daily, endless, «ещё сектор»</li>
+        <li>✓ Game Design — route → event → meta; boss-секторы; превью эффектов</li>
+        <li>✓ AI Usage — честно разделено в onepager/submission</li>
+        <li>✓ Technical Quality — vanilla JS, mobile layout, localStorage</li>
+        <li>✓ Commercial Potential — comps, wishlist hooks, monetization later</li>
+        <li>✓ Production Scope — M1–M6 + команда ~3.5</li>
       </ul>
     </section>
   </div>
   <script>
-    document.getElementById('copy').onclick = async () => {
-      const t = document.getElementById('desc').value;
-      await navigator.clipboard.writeText(t);
-      document.getElementById('copied').style.display = 'block';
-    };
+    const host = location.origin + location.pathname.replace(/submission\.html$/, "");
+    document.getElementById("live-links").innerHTML =
+      `<strong>С этой вкладки:</strong> игра <code>${host}</code> · onepager <code>${host}onepager.html</code>`;
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.onclick = async () => {
+        const id = btn.getAttribute("data-copy");
+        await navigator.clipboard.writeText(document.getElementById(id).value);
+        const n = document.getElementById("copied");
+        n.style.display = "block";
+        setTimeout(() => (n.style.display = "none"), 1500);
+      };
+    });
   </script>
 </body>
 </html>
