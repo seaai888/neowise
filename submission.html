@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ash Haul — Submission packet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .doc { max-width: 860px; margin: 0 auto; }
+    .doc h1 { letter-spacing: -0.03em; }
+    .doc p, .doc li { color: var(--muted); line-height: 1.55; }
+    .doc code { font-family: var(--font-mono); color: var(--ink); }
+    textarea.copy {
+      width: 100%; min-height: 160px; border-radius: 14px; border: 1px solid var(--line);
+      background: #120f0d; color: var(--ink); padding: 12px; font-family: var(--font-mono); font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="doc">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <div>
+          <strong>Submission pack</strong>
+          <p class="tag">Для анкеты GamesUp42</p>
+        </div>
+      </div>
+      <nav class="topnav">
+        <a href="./index.html">Игра</a>
+        <a href="./onepager.html">Onepager</a>
+      </nav>
+    </header>
+
+    <section class="panel">
+      <h1>Что отправить в анкету</h1>
+      <ol>
+        <li><strong>Ссылка на игру:</strong> этот же хост, путь <code>/</code> (index.html) — без регистрации и скачивания.</li>
+        <li><strong>Onepager:</strong> <code>/onepager.html</code></li>
+        <li><strong>Исходники:</strong> этот репозиторий / папка проекта (HTML/CSS/JS).</li>
+        <li><strong>Технология:</strong> HTML5 + vanilla JavaScript (браузерный клиент, без движка).</li>
+        <li><strong>AI-инструменты:</strong> Cursor / Composer — ускорение кода, копий эвентов, вёрстки; решения по дизайну и скоупу — кандидат.</li>
+      </ol>
+    </section>
+
+    <section class="panel" style="margin-top:14px">
+      <h2>Текст описания проекта (можно вставить в форму)</h2>
+      <textarea class="copy" readonly id="desc">Ash Haul — браузерный roguelite про курьера в «поясе пепла». Игрок берёт контракт на доставку реликвии, каждый сектор выбирает маршрут (топливо / жара / риск) и решает событийную развилку. Ресурсы: Fuel, Hull, Heat, Reputation, Insight. Мета-прогрессия: корабли, контракты, реликвии, XP.
+
+Прототип заточен под роль AI Game Producer: читаемый цикл, коммерческий pitch (Steam midcore), реалистичный план на 6 месяцев, честное описание AI-помощи. Контент: 5 регионов, 15 шаблонов событий, 5 типов маршрутов, 8 реликвий, 5 контрактов, 4 корабля — одна катка 10–18 минут, сессия ревью 30+ минут за счёт меты.
+
+Ссылки:
+- Игра: ./index.html
+- Onepager: ./onepager.html
+- Этот пакет: ./submission.html</textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="primary" id="copy">Скопировать описание</button>
+        <a class="ghost" style="padding:10px 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:inherit" href="https://gamesup42.com/hr-game-prototype/#apply" target="_blank" rel="noopener">Открыть анкету GamesUp42</a>
+      </div>
+      <p id="copied" style="display:none;color:var(--ok)">Скопировано.</p>
+    </section>
+
+    <section class="panel" style="margin-top:14px">
+      <h2>Чеклист требований</h2>
+      <ul>
+        <li>✓ Создано самостоятельно с AI</li>
+        <li>✓ Понятный игровой цикл</li>
+        <li>✓ ≥30 минут доступного контента (мета + несколько каток)</li>
+        <li>✓ Запуск в браузере по прямой ссылке</li>
+        <li>✓ Onepager</li>
+        <li>✓ Потенциал коммерческого развития + план ≤6 месяцев</li>
+      </ul>
+    </section>
+  </div>
+  <script>
+    document.getElementById('copy').onclick = async () => {
+      const t = document.getElementById('desc').value;
+      await navigator.clipboard.writeText(t);
+      document.getElementById('copied').style.display = 'block';
+    };
+  </script>
+</body>
+</html>
